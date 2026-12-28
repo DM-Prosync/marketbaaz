@@ -33,11 +33,11 @@
       inc:[ ['Sales Decoder','3×'],['Keyword research','2×'],['Brand Machine runs','5×'],['Unlimited name availability screening',''],['Unlimited AI support',''] ] }
   ];
   var checkoutUrl = function(planId, bill){
-    /* Local sign-up page; it forwards to the official marketbaaz.com/sign-up URLs:
+    /* Official marketbaaz.com/sign-up URLs:
        half-yearly -> ?plan=<id>&interval=months_6 ; monthly -> ?plan=<id> */
     return bill === 'half'
-      ? 'sign-up.html?plan=' + planId + '&interval=months_6'
-      : 'sign-up.html?plan=' + planId;
+      ? SIGNUP + '?plan=' + planId + '&interval=months_6'
+      : SIGNUP + '?plan=' + planId;
   };
 
   /* ---------------------------------------------------------------
