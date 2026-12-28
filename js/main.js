@@ -389,6 +389,25 @@
 
   /* Testimonial carousel dots (mobile) */
   function initTestimonials(){
+    /* Read more: long reviews start as a short paragraph. The full text is always in the HTML. */
+    var toggles = Array.prototype.map.call($('#tstTrack').querySelectorAll('.tst blockquote'), function(q, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tst-more'; b.textContent = 'Read more';
+      q.id = 'tst-q' + (i + 1); q.classList.add('clamp');
+      b.setAttribute('aria-controls', q.id); b.setAttribute('aria-expanded', 'false');
+      q.parentNode.insertBefore(b, q.nextSibling);
+      b.addEventListener('click', function(){
+        var open = !q.classList.toggle('clamp');
+        b.setAttribute('aria-expanded', String(open));
+        b.textContent = open ? 'Read less' : 'Read more';
+      });
+      return function(){ if(q.classList.contains('clamp')) b.hidden = q.scrollHeight <= q.clientHeight + 1; };
+    });
+    function syncToggles(){ toggles.forEach(function(f){ f(); }); }
+    syncToggles();
+    window.addEventListener('resize', syncToggles);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncToggles);
+
     var track_ = $('#tstTrack'), dots = $('#tstDots'), cards = track_.querySelectorAll('.tst');
     dots.innerHTML = Array.prototype.map.call(cards, function(_, i){ return '<button type="button" aria-label="Show testimonial ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '></button>'; }).join('');
     var btns = dots.querySelectorAll('button');
