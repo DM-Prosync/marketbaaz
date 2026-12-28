@@ -3837,46 +3837,46 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 }
 
 /* ===== Duplicate demo section (#demo): tabs as a left column, video box on the right, no text block ===== */
-:is(#demo, #demo2) .demo-layout { margin-top: 44px; }
-:is(#demo, #demo2) .demo-layout .tabs { margin-top: 0; }
-:is(#demo, #demo2) .demo-panel {
+#demo .demo-layout { margin-top: 44px; }
+#demo .demo-layout .tabs { margin-top: 0; }
+#demo .demo-panel {
   margin-top: 0;
   grid-template-columns: minmax(0, 1fr);
   padding: clamp(14px, 2vw, 24px);
 }
 @media (min-width: 901px) {
-  :is(#demo, #demo2) .demo-layout {
+  #demo .demo-layout {
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
   }
-  :is(#demo, #demo2) .demo-layout .tabs {
+  #demo .demo-layout .tabs {
     flex-direction: column;
     overflow: visible;
     scroll-snap-type: none;
     padding: 0;
   }
-  :is(#demo, #demo2) .tab {
+  #demo .tab {
     width: 100%;
     justify-content: flex-start;
     border-radius: 16px;
   }
 }
-:is(#demo, #demo2) .demo-panel { margin-inline: 0; }
+#demo .demo-panel { margin-inline: 0; }
 
 /* ===== #demo polish: tab column matches the video box height, cleaner tabs and frame ===== */
 @media (min-width: 901px) {
-  :is(#demo, #demo2) .demo-layout {
+  #demo .demo-layout {
     grid-template-columns: 270px minmax(0, 1fr);
     gap: 20px;
     align-items: stretch;
   }
-  :is(#demo, #demo2) .demo-layout .tabs {
+  #demo .demo-layout .tabs {
     gap: 10px;
     justify-content: space-between;
   }
-  :is(#demo, #demo2) .tab {
+  #demo .tab {
     flex: 1 1 0;
     min-height: 48px;
     padding: 0 16px 0 12px;
@@ -3887,7 +3887,7 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.09);
   }
-  :is(#demo, #demo2) .tab .num {
+  #demo .tab .num {
     display: grid;
     place-items: center;
     width: 28px;
@@ -3898,7 +3898,7 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
     font-size: 11px;
     flex: none;
   }
-  :is(#demo, #demo2) .tab::after {
+  #demo .tab::after {
     content: "";
     width: 7px;
     height: 7px;
@@ -3909,22 +3909,22 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
     opacity: 0;
     transition: opacity 0.2s, transform 0.2s;
   }
-  :is(#demo, #demo2) .tab:hover::after { opacity: 0.55; }
-  :is(#demo, #demo2) .tab[aria-selected="true"] { box-shadow: 0 12px 30px -12px rgba(255, 79, 163, 0.7); }
-  :is(#demo, #demo2) .tab[aria-selected="true"] .num { background: rgba(255, 255, 255, 0.22); }
-  :is(#demo, #demo2) .tab[aria-selected="true"]::after { opacity: 1; transform: translateX(3px) rotate(45deg); }
+  #demo .tab:hover::after { opacity: 0.55; }
+  #demo .tab[aria-selected="true"] { box-shadow: 0 12px 30px -12px rgba(255, 79, 163, 0.7); }
+  #demo .tab[aria-selected="true"] .num { background: rgba(255, 255, 255, 0.22); }
+  #demo .tab[aria-selected="true"]::after { opacity: 1; transform: translateX(3px) rotate(45deg); }
 }
-:is(#demo, #demo2) .demo-panel {
+#demo .demo-panel {
   padding: 10px;
   border-radius: 24px;
   background: linear-gradient(160deg, rgba(139, 92, 255, 0.10), rgba(255, 255, 255, 0.03));
 }
-:is(#demo, #demo2) .demo-media { min-height: 0; }
-:is(#demo, #demo2) .demo-media .browser { border-radius: 16px; }
-:is(#demo, #demo2) .browser-bare .demo-video { aspect-ratio: 16 / 10; }
+#demo .demo-media { min-height: 0; }
+#demo .demo-media .browser { border-radius: 16px; }
+#demo .browser-bare .demo-video { aspect-ratio: 16 / 10; }
 
 /* ===== #demo outer container: bordered frosted-glass box around the tabs and the video ===== */
-:is(#demo, #demo2) .demo-layout {
+#demo .demo-layout {
   padding: clamp(14px, 2vw, 24px);
   border-radius: 28px;
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -3935,16 +3935,16 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 }
 
 /* ===== #demo: the glow and the selected tab follow the active tab's colour ===== */
-:is(#demo, #demo2) .demo-layout { --tc: #8B5CFF; transition: box-shadow 0.5s ease, border-color 0.5s ease; }
-:is(#demo, #demo2) .demo-layout[data-tab="product"] { --tc: #1090C8; }
-:is(#demo, #demo2) .demo-layout[data-tab="keyword"] { --tc: #8B5CFF; }
-:is(#demo, #demo2) .demo-layout[data-tab="decoder"] { --tc: #FF4FA3; }
-:is(#demo, #demo2) .demo-layout[data-tab="brands"] { --tc: #34F5A5; }
-:is(#demo, #demo2) .demo-layout[data-tab="sellers"] { --tc: #FFB020; }
-:is(#demo, #demo2) .demo-layout[data-tab="category"] { --tc: #4FC3FF; }
-:is(#demo, #demo2) .demo-layout[data-tab="machine"] { --tc: #F650AA; }
-:is(#demo, #demo2) .demo-layout[data-tab="chrome"] { --tc: #5B8CFF; }
-:is(#demo, #demo2) .demo-layout {
+#demo .demo-layout { --tc: #8B5CFF; transition: box-shadow 0.5s ease, border-color 0.5s ease; }
+#demo .demo-layout[data-tab="product"] { --tc: #1090C8; }
+#demo .demo-layout[data-tab="keyword"] { --tc: #8B5CFF; }
+#demo .demo-layout[data-tab="decoder"] { --tc: #FF4FA3; }
+#demo .demo-layout[data-tab="brands"] { --tc: #34F5A5; }
+#demo .demo-layout[data-tab="sellers"] { --tc: #FFB020; }
+#demo .demo-layout[data-tab="category"] { --tc: #4FC3FF; }
+#demo .demo-layout[data-tab="machine"] { --tc: #F650AA; }
+#demo .demo-layout[data-tab="chrome"] { --tc: #5B8CFF; }
+#demo .demo-layout {
   border-color: color-mix(in srgb, var(--tc) 55%, rgba(255, 255, 255, 0.25));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
@@ -3954,8 +3954,8 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
     radial-gradient(60% 70% at 15% 20%, color-mix(in srgb, var(--tc) 22%, transparent), transparent 70%),
     linear-gradient(150deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 55%, rgba(139, 92, 255, 0.10));
 }
-:is(#demo, #demo2) .tab { transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, color 0.3s; }
-:is(#demo, #demo2) .tab[aria-selected="true"] {
+#demo .tab { transition: background 0.3s, border-color 0.3s, box-shadow 0.3s, color 0.3s; }
+#demo .tab[aria-selected="true"] {
   background: linear-gradient(120deg, var(--tc), color-mix(in srgb, var(--tc) 55%, #8B5CFF));
   border-color: color-mix(in srgb, var(--tc) 40%, #fff);
   color: #fff;
@@ -3995,7 +3995,7 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 .f-photo .f-slide img{ position:relative; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; border-radius:0; background:transparent; }
 
 
-/* ===== Demo pointers (#demo2): points drop open inside the active tab ===== */
+/* ===== Demo pointers (#demo): points drop open inside the active tab ===== */
 /* mobile / tablet: tabs are a pill row, so the points show under the video instead */
 .demo-points { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
 .demo-points li {
@@ -4012,55 +4012,55 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 @keyframes pointDrop { to { opacity: 1; transform: translateY(0); } }
 
 @media (min-width: 901px) {
-  #demo2 .demo-points { display: none; }
-  #demo2 .demo-panel { align-content: center; }
-  #demo2 .tab { flex-direction: column; align-items: stretch; justify-content: flex-start; flex: 1 1 0; text-align: left; }
-  #demo2 .tab-head { display: flex; align-items: center; gap: 12px; min-height: 46px; }
-  #demo2 .tab::after { position: absolute; right: 18px; top: 22px; margin: 0; }
-  #demo2 .tab[aria-selected="true"] { flex: 0 0 auto; }
-  #demo2 .tab-pts {
+  #demo .demo-points { display: none; }
+  #demo .demo-panel { align-content: center; }
+  #demo .tab { flex-direction: column; align-items: stretch; justify-content: flex-start; flex: 1 1 0; text-align: left; }
+  #demo .tab-head { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+  #demo .tab::after { position: absolute; right: 18px; top: 22px; margin: 0; }
+  #demo .tab[aria-selected="true"] { flex: 0 0 auto; }
+  #demo .tab-pts {
     display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease;
   }
-  #demo2 .tab[aria-selected="true"] .tab-pts { grid-template-rows: 1fr; }
-  #demo2 .tab-pts-in { overflow: hidden; display: grid; gap: 7px; padding: 0 4px 0 0; }
-  #demo2 .tab[aria-selected="true"] .tab-pts-in { padding-bottom: 14px; }
-  #demo2 .pt {
+  #demo .tab[aria-selected="true"] .tab-pts { grid-template-rows: 1fr; }
+  #demo .tab-pts-in { overflow: hidden; display: grid; gap: 7px; padding: 0 4px 0 0; }
+  #demo .tab[aria-selected="true"] .tab-pts-in { padding-bottom: 14px; }
+  #demo .pt {
     display: flex; gap: 9px; align-items: flex-start;
     font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #fff;
     padding-left: 40px; /* aligns under the label, past the number badge */
     opacity: 0; transform: translateY(-14px);
   }
-  #demo2 .tab[aria-selected="true"] .pt {
+  #demo .tab[aria-selected="true"] .pt {
     animation: pointDrop 0.5s cubic-bezier(.2,.9,.3,1.2) forwards;
     animation-delay: calc(0.15s + var(--i) * 0.13s);
   }
-  #demo2 .pt svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: #fff; }
+  #demo .pt svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: #fff; }
 }
 /* optimise: wider tab column so points stay on one line, compact tabs so the column height matches the video */
 @media (min-width: 901px) {
-  #demo2 .demo-layout { grid-template-columns: clamp(270px, 28vw, 320px) minmax(0, 1fr); align-items: start; }
-  #demo2 .demo-layout .tabs { gap: 8px; justify-content: flex-start; }
-  #demo2 .tab { flex: 0 0 auto; min-height: 0; padding: 0 16px 0 12px; gap: 0; }
-  #demo2 .tab-head { min-height: 44px; }
-  #demo2 .tab::after { top: 20px; }
-  #demo2 .tab-pts-in { gap: 6px; }
-  #demo2 .tab[aria-selected="true"] .tab-pts-in { padding-bottom: 12px; }
-  #demo2 .pt { font-size: 13px; padding-left: 40px; gap: 8px; }
-  #demo2 .demo-panel { align-self: center; }
+  #demo .demo-layout { grid-template-columns: clamp(270px, 28vw, 320px) minmax(0, 1fr); align-items: start; }
+  #demo .demo-layout .tabs { gap: 8px; justify-content: flex-start; }
+  #demo .tab { flex: 0 0 auto; min-height: 0; padding: 0 16px 0 12px; gap: 0; }
+  #demo .tab-head { min-height: 44px; }
+  #demo .tab::after { top: 20px; }
+  #demo .tab-pts-in { gap: 6px; }
+  #demo .tab[aria-selected="true"] .tab-pts-in { padding-bottom: 12px; }
+  #demo .pt { font-size: 13px; padding-left: 40px; gap: 8px; }
+  #demo .demo-panel { align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .demo-points li, #demo2 .tab[aria-selected="true"] .pt { animation: none; opacity: 1; transform: none; }
-  #demo2 .tab-pts { transition: none; }
+  .demo-points li, #demo .tab[aria-selected="true"] .pt { animation: none; opacity: 1; transform: none; }
+  #demo .tab-pts { transition: none; }
 }
 
 
 /* ===== Demo tabs on mobile / tablet: label spacing + scroll arrows ===== */
 .tabs-wrap { display: contents; }
 .tabs-arrow { display: none; }
-#demo2 .tab-head { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#demo .tab-head { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .tab { white-space: nowrap; }
 @media (max-width: 900px) {
-  #demo2 .tab-head { gap: 8px; }
+  #demo .tab-head { gap: 8px; }
   .tabs-wrap { display: block; position: relative; margin-top: 0; }
   .tabs-wrap .tabs { margin-top: 0; padding: 4px 40px; scroll-padding-inline: 40px; }
   .tabs-arrow {
@@ -4083,5 +4083,5 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
   .tabs-arrow:hover:not(:disabled) { background: var(--brand-600, #1790C8); }
 }
 /* tighten the gap between the video and the 3 points under it */
-#demo2 .demo-panel { row-gap: 0; gap: 0; align-content: start; }
-#demo2 .demo-points { margin-top: 12px; }
+#demo .demo-panel { row-gap: 0; gap: 0; align-content: start; }
+#demo .demo-points { margin-top: 12px; }

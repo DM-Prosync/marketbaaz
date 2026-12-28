@@ -318,7 +318,6 @@
     keepPlaying(panel); bindImgFallback(panel);
     if(focus) $('#' + cfg.pre + d.key).focus();
   }
-  var DEMO_MAIN = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-', list:function(){ return DEMO; } };
   /* Key pointers that "drop" under the video when a tab is opened (second demo section only: cfg.points) */
   var DEMO_POINTS = {
     product:  ['Discover Product Opportunities','Analyse Estimated Sales & Revenue','Evaluate Product Competition'],
@@ -330,7 +329,7 @@
     machine:  ['Generate Brand Names & Logos','Create AI-Powered Listing Content','Build Brand Identity & Assets'],
     chrome:   ['Research Directly on Amazon','View Estimated Sales & Revenue','Analyse Products Instantly']
   };
-  var DEMO_COPY = { tabs:'#demoTabs2', panel:'#demoPanel2', pre:'tab2-', points:true,
+  var DEMO_MAIN = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-', points:true,
     /* tab order for this section: Sales Decoder first, the rest keep their order */
     list:function(){ return DEMO.filter(function(d){ return d.key === 'decoder'; }).concat(DEMO.filter(function(d){ return d.key !== 'decoder'; })); } };
   /* Points that drop open inside the active tab (desktop); on mobile they show under the video instead */
@@ -584,7 +583,7 @@
   /* ---------------------------------------------------------------
      INIT
      --------------------------------------------------------------- */
-  initNav(); initPlanLinks(); initFounder(); initDemo(); initDemo(DEMO_COPY); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
+  initNav(); initPlanLinks(); initFounder(); initDemo(); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
   decorateAll(); bindImgFallback(); initObservers(); initConsent();
   var yr = $('#yr'); if(yr) yr.textContent = new Date().getFullYear();
   track('mb_page_view', { page_type:'paid_landing' });
