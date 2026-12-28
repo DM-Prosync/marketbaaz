@@ -33,11 +33,9 @@
       inc:[ ['Sales Decoder','3×'],['Keyword research','2×'],['Brand Machine runs','5×'],['Unlimited name availability screening',''],['Unlimited AI support',''] ] }
   ];
   var checkoutUrl = function(planId, bill){
-    /* Official marketbaaz.com/sign-up URLs:
+    /* Straight to MarketBaaz, where the visitor registers once and pays:
        half-yearly -> ?plan=<id>&interval=months_6 ; monthly -> ?plan=<id> */
-    return bill === 'half'
-      ? SIGNUP + '?plan=' + planId + '&interval=months_6'
-      : SIGNUP + '?plan=' + planId;
+    return SIGNUP + '?plan=' + planId + (bill === 'half' ? '&interval=months_6' : '');
   };
 
   /* ---------------------------------------------------------------
@@ -120,12 +118,16 @@
        mb_plan_select     — plan card CTA click            {plan, billing, value, currency}
        begin_checkout     — GA4 recommended event on plan CTA
        mb_contact_click   — phone / contact page click     {method}
-     PURCHASE: do NOT fire from this page. Fire 'purchase' only on the
-     post-payment confirmation page on marketbaaz.com (or server-side from
-     the Razorpay webhook via GA4 Measurement Protocol + Meta Conversions
-     API), with transaction_id for de-duplication.
+     Every event also carries visit_id and the ad link's parameters below.
+     REGISTRATION AND PAYMENT: do NOT fire from this page. MarketBaaz sends
+     mb_signup_view, mb_signup_start, mb_signup_complete, mb_email_confirmed,
+     mb_checkout_view, mb_payment_start, mb_payment_failed and mb_purchase
+     (with value, currency and transaction_id) to the GTM container set in
+     MarketBaaz Admin > Ad tracking, with the same visit_id and parameters.
+     AD LINKS: put all utm_ values plus campaign_id, adset_id and ad_id in the
+     ad platform's URL settings, so a sale can be matched to one ad.
      --------------------------------------------------------------- */
-  var ATTR_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','gbraid','wbraid','fbclid'];
+  var ATTR_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id','gclid','gbraid','wbraid','fbclid'];
   var store = {
     get:function(k){ try{ return window.sessionStorage.getItem(k); }catch(e){ return null; } },
     set:function(k,v){ try{ window.sessionStorage.setItem(k,v); }catch(e){} },
@@ -140,6 +142,17 @@
   }
   var ATTR = captureAttribution();
 
+  /* One random id per visit, about nobody in particular: it joins this page's events to MarketBaaz's. */
+  function visitId(){
+    var id = store.get('mb_visit');
+    if(!id){
+      id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      store.set('mb_visit', id);
+    }
+    return id;
+  }
+  var VISIT = visitId();
+
   /* Append attribution to every outbound marketbaaz.com link so the
      sign-up / checkout flow can store it against the user. */
   function decorate(a){
@@ -147,13 +160,16 @@
       var u = new URL(a.href);
       if(u.hostname.indexOf('marketbaaz.com') === -1) return;
       Object.keys(ATTR).forEach(function(k){ if(!u.searchParams.has(k)) u.searchParams.set(k, ATTR[k]); });
+      /* The visit id and the answer to the cookie banner go along, so MarketBaaz respects the same choice. */
+      u.searchParams.set('mb_visit', VISIT);
+      u.searchParams.set('mb_consent', store.lget('mb_consent') || 'unset');
       a.href = u.toString();
     }catch(e){}
   }
   function decorateAll(root){ (root || document).querySelectorAll('a[data-out]').forEach(decorate); }
 
   function track(event, data){
-    var payload = Object.assign({ event:event }, ATTR, data || {});
+    var payload = Object.assign({ event:event, visit_id:VISIT }, ATTR, data || {});
     window.dataLayer.push(payload);
     /* Meta Pixel direct (if not using GTM): if(window.fbq) fbq('trackCustom', event, data); (only after consent) */
   }
@@ -176,6 +192,8 @@
   /* Delegated click tracking */
   document.addEventListener('click', function(e){
     var a = e.target.closest('a,button'); if(!a) return;
+    /* Again at the click: the cookie banner may have been answered since the link was drawn. */
+    if(a.hasAttribute('data-out')) decorate(a);
     if(a.dataset.cta) track('mb_cta_click', { cta_id:a.dataset.cta });
     if(a.dataset.chrome) track('mb_chrome_click', { location:a.dataset.chrome });
     if(a.dataset.contact) track('mb_contact_click', { method:a.dataset.contact });
@@ -213,6 +231,28 @@
     menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
     window.addEventListener('resize', function(){ if(window.innerWidth > 980) close(); });
+  }
+
+  /* "Get Started" lands on the plans. Sections in between grow as they scroll into view on a phone, so the browser's own jump
+     stops short: once it has settled, finish it. Any touch, wheel or key hands the scroll back to the visitor. */
+  function initPlanLinks(){
+    var run = 0;
+    var stop = function(){ run++; };
+    ['wheel','touchstart','keydown'].forEach(function(t){ window.addEventListener(t, stop, { passive:true }); });
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('a[href="#pricing"]')) return;
+      var mine = ++run, last = null, tries = 0;
+      (function check(){
+        if(mine !== run || ++tries > 30) return;
+        var y = window.scrollY;
+        if(y === last){
+          var gap = $('#pricing').getBoundingClientRect().top - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);
+          if(Math.abs(gap) < 8) return;
+          $('#pricing').scrollIntoView();
+        }
+        last = y; setTimeout(check, 150);
+      })();
+    });
   }
 
   /* Demo tabs */
@@ -544,7 +584,7 @@
   /* ---------------------------------------------------------------
      INIT
      --------------------------------------------------------------- */
-  initNav(); initFounder(); initDemo(); initDemo(DEMO_COPY); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
+  initNav(); initPlanLinks(); initFounder(); initDemo(); initDemo(DEMO_COPY); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
   decorateAll(); bindImgFallback(); initObservers(); initConsent();
   var yr = $('#yr'); if(yr) yr.textContent = new Date().getFullYear();
   track('mb_page_view', { page_type:'paid_landing' });
