@@ -259,7 +259,7 @@
   /* cfg = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-' } so the demo section can be used more than once */
   function renderDemo(i, focus, cfg){
     cfg = cfg || DEMO_MAIN;
-    var d = DEMO[i], panel = $(cfg.panel);
+    var d = cfg.list()[i], panel = $(cfg.panel);
     $(cfg.tabs).querySelectorAll('.tab').forEach(function(t, j){ t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
     panel.setAttribute('aria-labelledby', cfg.pre + d.key);
     var lay = panel.closest('.demo-layout'); if(lay) lay.setAttribute('data-tab', d.key);
@@ -278,7 +278,7 @@
     keepPlaying(panel); bindImgFallback(panel);
     if(focus) $('#' + cfg.pre + d.key).focus();
   }
-  var DEMO_MAIN = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-' };
+  var DEMO_MAIN = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-', list:function(){ return DEMO; } };
   /* Key pointers that "drop" under the video when a tab is opened (second demo section only: cfg.points) */
   var DEMO_POINTS = {
     product:  ['Discover Product Opportunities','Analyse Estimated Sales & Revenue','Evaluate Product Competition'],
@@ -290,7 +290,9 @@
     machine:  ['Generate Brand Names & Logos','Create AI-Powered Listing Content','Build Brand Identity & Assets'],
     chrome:   ['Research Directly on Amazon','View Estimated Sales & Revenue','Analyse Products Instantly']
   };
-  var DEMO_COPY = { tabs:'#demoTabs2', panel:'#demoPanel2', pre:'tab2-', points:true };
+  var DEMO_COPY = { tabs:'#demoTabs2', panel:'#demoPanel2', pre:'tab2-', points:true,
+    /* tab order for this section: Sales Decoder first, the rest keep their order */
+    list:function(){ return DEMO.filter(function(d){ return d.key === 'decoder'; }).concat(DEMO.filter(function(d){ return d.key !== 'decoder'; })); } };
   /* Points that drop open inside the active tab (desktop); on mobile they show under the video instead */
   function tabPoints(d, cfg){
     if(!cfg.points || !DEMO_POINTS[d.key]) return '';
@@ -302,7 +304,7 @@
     cfg = cfg || DEMO_MAIN;
     var tabs = $(cfg.tabs); if(!tabs) return;
     var panelId = cfg.panel.slice(1);
-    tabs.innerHTML = DEMO.map(function(d, i){
+    tabs.innerHTML = cfg.list().map(function(d, i){
       return '<button class="tab" role="tab" id="' + cfg.pre + d.key + '" aria-controls="' + panelId + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '"><span class="tab-head"><span class="num">0' + (i + 1) + '</span>' + esc(d.label) + '</span>' + tabPoints(d, cfg) + '</button>';
     }).join('');
     /* Left / right arrows to scroll the tab row on mobile & tablet (hidden on desktop, where tabs are a column) */
@@ -329,13 +331,13 @@
     };
     var cur = 0;
     tabs.querySelectorAll('.tab').forEach(function(t, i){
-      t.addEventListener('click', function(){ cur = i; renderDemo(i, false, cfg); track('mb_demo_tab', { tab:DEMO[i].key }); toStart(t); });
+      t.addEventListener('click', function(){ cur = i; renderDemo(i, false, cfg); track('mb_demo_tab', { tab:cfg.list()[i].key }); toStart(t); });
     });
     tabs.addEventListener('keydown', function(e){
       var nx = e.key === 'ArrowRight' || e.key === 'ArrowDown', pv = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
       if(!nx && !pv) return;
-      e.preventDefault(); cur = (cur + (nx ? 1 : -1) + DEMO.length) % DEMO.length;
-      renderDemo(cur, true, cfg); track('mb_demo_tab', { tab:DEMO[cur].key }); toStart(tabs.querySelectorAll('.tab')[cur]);
+      e.preventDefault(); cur = (cur + (nx ? 1 : -1) + cfg.list().length) % cfg.list().length;
+      renderDemo(cur, true, cfg); track('mb_demo_tab', { tab:cfg.list()[cur].key }); toStart(tabs.querySelectorAll('.tab')[cur]);
     });
     renderDemo(0, false, cfg);
   }
