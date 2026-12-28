@@ -280,8 +280,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <div class="hero-ctas reveal" data-d="3">
               <a
                 class="btn btn-primary"
-                href="https://marketbaaz.com/sign-up"
-                data-out
+                href="#pricing"
                 data-cta="hero_primary"
                 >Start Product Research
                 <svg
@@ -898,6 +897,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </section>
 
       <!-- =====================================================================
+     06b — INTERACTIVE PRODUCT DEMO (duplicate)
+     ===================================================================== -->
+      <section class="section demo" id="demo2" aria-labelledby="demo-h2">
+        <div class="wrap">
+          <div class="center">
+            <span class="eyebrow reveal">Product demo</span>
+            <h2 class="h2 reveal" id="demo-h2" data-d="1">
+              See What Other Sellers Can't See
+              <span class="grad-text">at a Glance.</span>
+            </h2>
+          </div>
+          <div class="demo-layout">
+            <div
+              class="tabs reveal"
+              role="tablist"
+              aria-label="MarketBaaz modules"
+              id="demoTabs2"
+            ></div>
+            <div
+              class="demo-panel"
+              id="demoPanel2"
+              role="tabpanel"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
      07 — FEATURE BENTO GRID
      ===================================================================== -->
       <section class="section" id="features" aria-labelledby="feat-h">
@@ -957,77 +985,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 </div>
               </div>
             </article>
-            <!-- Keyword Intelligence -->
-            <article class="b b-2 reveal" data-d="1">
-              <div class="top">
-                <span class="ico"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" /></svg></span
-                ><span class="tag pro">From Pro</span>
-              </div>
-              <h3>Keyword Intelligence</h3>
-              <p>
-                Find the words buyers actually search for, how that is trending
-                and how hard it is to rank.
-              </p>
-              <div class="vis kw" aria-label="Illustrative keyword data">
-                <div>
-                  <span>steel water bottle 1l</span><span>vol ●●●●○</span
-                  ><span class="meter"><i style="width: 78%"></i></span>
-                </div>
-                <div>
-                  <span>insulated bottle for gym</span><span>vol ●●●○○</span
-                  ><span class="meter"><i style="width: 56%"></i></span>
-                </div>
-                <div>
-                  <span>leakproof kids bottle</span><span>vol ●●○○○</span
-                  ><span class="meter"><i style="width: 34%"></i></span>
-                </div>
-                <span class="tag illus" style="justify-self: start"
-                  >Illustrative</span
-                >
-              </div>
-            </article>
-            <!-- Competitor Intelligence -->
-            <article class="b b-3 dark reveal" data-d="2">
-              <div class="top">
-                <span class="ico"
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" /></svg></span
-                ><span class="tag pro">From Pro</span>
-              </div>
-              <h3>Competitor Intelligence</h3>
-              <p>
-                See who you're up against (brands, sellers, FBA/FBM mix) and the
-                gaps they've left open.
-              </p>
-              <div class="vis chips">
-                <span>Brand insights</span><span>Seller insights</span
-                ><span>Category insights</span><span>FBA / FBM mix</span
-                ><span>Competitor gaps</span>
-              </div>
-            </article>
             <!-- Sales Decoder -->
-            <article class="b b-4 brandy reveal">
+            <article class="b b-2 brandy reveal" data-d="1">
               <div class="top">
                 <span class="ico"
                   ><svg
@@ -1047,6 +1006,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <p>
                 Paste one product link and get a score out of 100, simple
                 reports and a weekly to-do plan.
+              </p>
+            </article>
+            <!-- Personal Mastery -->
+            <article class="b b-3 dark reveal" data-d="2">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" /></svg></span
+                ><span class="tag all">All plans</span>
+              </div>
+              <h3>Personal Mastery</h3>
+              <p>
+                Follow a 90-day daily plan with tasks, habits and a diary, so
+                you always know today's next step.
+              </p>
+              <div class="vis day-grid" aria-hidden="true" id="dayGrid"></div>
+            </article>
+            <!-- Supplier Discovery -->
+            <article class="b b-4 reveal">
+              <div class="top">
+                <span class="ico"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"
+                    /></svg></span
+                ><span class="tag pro">From Pro</span>
+              </div>
+              <h3>Supplier Discovery</h3>
+              <p>
+                Find suppliers and manufacturers, shortlist them and reach out
+                with ready scripts.
               </p>
             </article>
             <!-- Opportunity Discovery -->
@@ -1097,7 +1104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 listing copy.
               </p>
             </article>
-            <!-- Supplier Discovery -->
+            <!-- Keyword Intelligence -->
             <article class="b b-7 reveal">
               <div class="top">
                 <span class="ico"
@@ -1110,18 +1117,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"
-                    /></svg></span
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" /></svg></span
                 ><span class="tag pro">From Pro</span>
               </div>
-              <h3>Supplier Discovery</h3>
+              <h3>Keyword Intelligence</h3>
               <p>
-                Find suppliers and manufacturers, shortlist them and reach out
-                with ready scripts.
+                Find the words buyers actually search for, how that is trending
+                and how hard it is to rank.
               </p>
+              <div class="vis kw" aria-label="Illustrative keyword data">
+                <div>
+                  <span>steel water bottle 1l</span><span>vol ●●●●○</span
+                  ><span class="meter"><i style="width: 78%"></i></span>
+                </div>
+                <div>
+                  <span>insulated bottle for gym</span><span>vol ●●●○○</span
+                  ><span class="meter"><i style="width: 56%"></i></span>
+                </div>
+                <div>
+                  <span>leakproof kids bottle</span><span>vol ●●○○○</span
+                  ><span class="meter"><i style="width: 34%"></i></span>
+                </div>
+                <span class="tag illus" style="justify-self: start"
+                  >Illustrative</span
+                >
+              </div>
             </article>
-            <!-- Personal Mastery -->
+            <!-- Competitor Intelligence -->
             <article class="b b-8 dark reveal" data-d="1">
               <div class="top">
                 <span class="ico"
@@ -1134,16 +1157,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <path d="M16 2v4M8 2v4M3 10h18" /></svg></span
-                ><span class="tag all">All plans</span>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" /></svg></span
+                ><span class="tag pro">From Pro</span>
               </div>
-              <h3>Personal Mastery</h3>
+              <h3>Competitor Intelligence</h3>
               <p>
-                Follow a 90-day daily plan with tasks, habits and a diary, so
-                you always know today's next step.
+                See who you're up against (brands, sellers, FBA/FBM mix) and the
+                gaps they've left open.
               </p>
-              <div class="vis day-grid" aria-hidden="true" id="dayGrid"></div>
+              <div class="vis chips">
+                <span>Brand insights</span><span>Seller insights</span
+                ><span>Category insights</span><span>FBA / FBM mix</span
+                ><span>Competitor gaps</span>
+              </div>
             </article>
           </div>
         </div>
@@ -2714,8 +2742,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <a
         class="btn btn-primary"
-        href="https://marketbaaz.com/sign-up"
-        data-out
+        href="#pricing"
         data-cta="sticky_mobile"
         tabindex="-1"
         >Get Started</a

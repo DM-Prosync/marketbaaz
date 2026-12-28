@@ -256,36 +256,88 @@
       });
     });
   }
-  function renderDemo(i, focus){
-    var d = DEMO[i], panel = $('#demoPanel');
-    $('#demoTabs').querySelectorAll('.tab').forEach(function(t, j){ t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', 'tab-' + d.key);
+  /* cfg = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-' } so the demo section can be used more than once */
+  function renderDemo(i, focus, cfg){
+    cfg = cfg || DEMO_MAIN;
+    var d = DEMO[i], panel = $(cfg.panel);
+    $(cfg.tabs).querySelectorAll('.tab').forEach(function(t, j){ t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', cfg.pre + d.key);
     var lay = panel.closest('.demo-layout'); if(lay) lay.setAttribute('data-tab', d.key);
     var media = d.media
       ? '<div class="browser browser-bare">' + mediaHTML(d) + '</div>'
       : '<div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">MarketBaaz · ' + esc(d.label) + '</span></div>' +
         '<img class="shot" src="' + IMG(d.img, 1920) + '" alt="Real screenshot: ' + esc(d.cap) + '" width="1600" height="1000" decoding="async">' +
         '<div class="shot-cap"><span>' + esc(d.cap) + '</span><span class="tag real">Real screenshot</span></div></div>';
-    panel.innerHTML = '<div class="demo-media demo-fade">' + media + '</div>';
+    var pts = '';
+    if(cfg.points && DEMO_POINTS[d.key]){
+      pts = '<ul class="demo-points" aria-label="Key points: ' + esc(d.label) + '">' + DEMO_POINTS[d.key].map(function(t, k){
+        return '<li style="--i:' + k + '">' + check + '<span>' + esc(t) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    panel.innerHTML = '<div class="demo-media demo-fade">' + media + '</div>' + pts;
     keepPlaying(panel); bindImgFallback(panel);
-    if(focus) $('#tab-' + d.key).focus();
+    if(focus) $('#' + cfg.pre + d.key).focus();
   }
-  function initDemo(){
-    var tabs = $('#demoTabs');
+  var DEMO_MAIN = { tabs:'#demoTabs', panel:'#demoPanel', pre:'tab-' };
+  /* Key pointers that "drop" under the video when a tab is opened (second demo section only: cfg.points) */
+  var DEMO_POINTS = {
+    product:  ['Discover Product Opportunities','Analyse Estimated Sales & Revenue','Evaluate Product Competition'],
+    keyword:  ['Discover High-Demand Keywords','Analyse Search Volume & Trends','Evaluate Keyword Competition'],
+    decoder:  ['10 In-Depth Research Reports','Analyse Fees & Profitability','Identify Listing Gaps & Risks'],
+    brands:   ['Analyse Brand Sales & Revenue','Explore Brand Product Portfolios','Evaluate Brand Competition'],
+    sellers:  ['Analyse Seller Sales & Revenue','Explore Seller Product Portfolios','Identify Leading Sellers'],
+    category: ['Analyse Category Demand','Discover Top Brands & Sellers','Evaluate Category Competition'],
+    machine:  ['Generate Brand Names & Logos','Create AI-Powered Listing Content','Build Brand Identity & Assets'],
+    chrome:   ['Research Directly on Amazon','View Estimated Sales & Revenue','Analyse Products Instantly']
+  };
+  var DEMO_COPY = { tabs:'#demoTabs2', panel:'#demoPanel2', pre:'tab2-', points:true };
+  /* Points that drop open inside the active tab (desktop); on mobile they show under the video instead */
+  function tabPoints(d, cfg){
+    if(!cfg.points || !DEMO_POINTS[d.key]) return '';
+    return '<span class="tab-pts"><span class="tab-pts-in">' + DEMO_POINTS[d.key].map(function(t, k){
+      return '<span class="pt" style="--i:' + k + '">' + check + '<span>' + esc(t) + '</span></span>';
+    }).join('') + '</span></span>';
+  }
+  function initDemo(cfg){
+    cfg = cfg || DEMO_MAIN;
+    var tabs = $(cfg.tabs); if(!tabs) return;
+    var panelId = cfg.panel.slice(1);
     tabs.innerHTML = DEMO.map(function(d, i){
-      return '<button class="tab" role="tab" id="tab-' + d.key + '" aria-controls="demoPanel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '"><span class="num">0' + (i + 1) + '</span>' + esc(d.label) + '</button>';
+      return '<button class="tab" role="tab" id="' + cfg.pre + d.key + '" aria-controls="' + panelId + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '"><span class="tab-head"><span class="num">0' + (i + 1) + '</span>' + esc(d.label) + '</span>' + tabPoints(d, cfg) + '</button>';
     }).join('');
+    /* Left / right arrows to scroll the tab row on mobile & tablet (hidden on desktop, where tabs are a column) */
+    var wrap = document.createElement('div'); wrap.className = 'tabs-wrap';
+    tabs.parentNode.insertBefore(wrap, tabs); wrap.appendChild(tabs);
+    var mk = function(dir){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tabs-arrow ' + (dir < 0 ? 'prev' : 'next');
+      b.setAttribute('aria-label', dir < 0 ? 'Scroll tabs left' : 'Scroll tabs right');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6') + '"/></svg>';
+      b.addEventListener('click', function(){ b.blur(); tabs.scrollBy({ left: dir * Math.max(160, tabs.clientWidth * 0.7), behavior: reduceMotion ? 'auto' : 'smooth' }); });
+      return b;
+    };
+    var prev = mk(-1), next = mk(1); wrap.appendChild(prev); wrap.appendChild(next);
+    var sync = function(){
+      var max = tabs.scrollWidth - tabs.clientWidth;
+      prev.disabled = tabs.scrollLeft <= 2; next.disabled = tabs.scrollLeft >= max - 2;
+    };
+    tabs.addEventListener('scroll', sync, { passive:true }); window.addEventListener('resize', sync); setTimeout(sync, 0);
+    /* Slide the chosen tab to the left edge so the next tabs are in view and can be tapped straight away */
+    var toStart = function(t){
+      if(tabs.scrollWidth <= tabs.clientWidth + 2) return;
+      var pad = parseFloat(getComputedStyle(tabs).paddingLeft) || 0;
+      tabs.scrollBy({ left: t.getBoundingClientRect().left - tabs.getBoundingClientRect().left - pad, behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
     var cur = 0;
     tabs.querySelectorAll('.tab').forEach(function(t, i){
-      t.addEventListener('click', function(){ cur = i; renderDemo(i); track('mb_demo_tab', { tab:DEMO[i].key }); t.scrollIntoView({ block:'nearest', inline:'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); });
+      t.addEventListener('click', function(){ cur = i; renderDemo(i, false, cfg); track('mb_demo_tab', { tab:DEMO[i].key }); toStart(t); });
     });
     tabs.addEventListener('keydown', function(e){
       var nx = e.key === 'ArrowRight' || e.key === 'ArrowDown', pv = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
       if(!nx && !pv) return;
       e.preventDefault(); cur = (cur + (nx ? 1 : -1) + DEMO.length) % DEMO.length;
-      renderDemo(cur, true); track('mb_demo_tab', { tab:DEMO[cur].key });
+      renderDemo(cur, true, cfg); track('mb_demo_tab', { tab:DEMO[cur].key }); toStart(tabs.querySelectorAll('.tab')[cur]);
     });
-    renderDemo(0);
+    renderDemo(0, false, cfg);
   }
 
   /* Sales Decoder report cards (expandable) */
@@ -490,7 +542,7 @@
   /* ---------------------------------------------------------------
      INIT
      --------------------------------------------------------------- */
-  initNav(); initFounder(); initDemo(); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
+  initNav(); initFounder(); initDemo(); initDemo(DEMO_COPY); initReports(); initKit(); initAudience(); initPricing(); initFAQ(); initTestimonials(); initDayGrid();
   decorateAll(); bindImgFallback(); initObservers(); initConsent();
   var yr = $('#yr'); if(yr) yr.textContent = new Date().getFullYear();
   track('mb_page_view', { page_type:'paid_landing' });
