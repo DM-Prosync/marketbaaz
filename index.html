@@ -83,6 +83,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      webhook) — it CANNOT be implemented from this static page.
 -->
 
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
+    <link rel="apple-touch-icon" href="images/favicon-180.png" />
+
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
@@ -128,7 +132,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#features">Features</a>
-          <a href="#how">How It Works</a>
+          <a href="#how" hidden>How It Works</a>
           <a href="#demo">Product Demo</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQs</a>
@@ -157,7 +161,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <div class="mobile-menu" id="mobileMenu">
         <a href="#features">Features</a>
-        <a href="#how">How It Works</a>
+        <a href="#how" hidden>How It Works</a>
         <a href="#demo">Product Demo</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQs</a>
@@ -475,7 +479,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
       </div>
 
-      <section class="strip" aria-label="MarketBaaz at a glance">
+      <!-- At-a-glance stats strip — hidden from the front end (kept in code).
+           To show it again, remove `hidden` and the inline style. -->
+      <section class="strip" aria-label="MarketBaaz at a glance" hidden style="display: none">
         <div class="wrap">
           <div class="strip-grid reveal">
             <div class="stat">
@@ -1149,7 +1155,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <section
         class="section"
         id="how"
-        style="padding-top: 0"
+        hidden
+        style="padding-top: 0; display: none"
         aria-labelledby="how-h"
       >
         <div class="wrap">
@@ -1777,7 +1784,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
       </section>
 
-      <section class="section" aria-labelledby="aud-h">
+      <!-- "Who it's for" — hidden from the front end (kept in code).
+           To show it again, remove the `hidden` attribute and the inline style. -->
+      <section class="section" aria-labelledby="aud-h" hidden style="display: none">
         <div class="wrap">
           <div class="center">
             <span class="eyebrow reveal">Who it's for</span>

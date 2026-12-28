@@ -1,0 +1,47 @@
+HIDDEN SECTIONS — tracking list
+================================
+File: index.html
+These are hidden from the front end but still in the code.
+Each one uses the `hidden` attribute plus inline `display: none`.
+To bring one back, ask: "unhide <number or title>".
+(Line numbers are approximate and shift as the file is edited.)
+
+[1] STATS STRIP ("at a glance")
+    Tag / class : <section class="strip" aria-label="MarketBaaz at a glance">
+    id          : (none)
+    Heading     : (none) — four stats: 24 Amazon marketplaces · 8 Tools in one
+                  extension · 1 Simple score out of 100 · 90 days Daily launch plan
+    Located     : just after the scrolling ticker, before the "Features" section
+    Line        : ~484
+    Hidden via  : hidden + style="display: none"
+    To unhide   : remove `hidden style="display: none"` from the <section> tag
+    Hidden on   : 2026-12-28
+
+[2] HOW IT WORKS
+    Tag / class : <section class="section" id="how" aria-labelledby="how-h">
+    id          : how  (heading id: how-h)
+    Eyebrow     : How it works
+    Heading     : From Product Idea to Brand Launch.
+    Content     : 5 steps (Find, Decode, Research, Build, Launch) + button
+                  "Start Your Product Research"
+    Line        : ~1153 (comment "08 — HOW IT WORKS")
+    Hidden via  : hidden + style="padding-top: 0; display: none"
+    Also hidden : nav links to #how
+                  - desktop menu "How It Works"  (<a href="#how" hidden>, ~line 135)
+                  - mobile menu  "How It Works"  (<a href="#how" hidden>, ~line 164)
+    To unhide   : remove `hidden` from the section and both links, and remove
+                  `display: none` from the section's style (keep padding-top: 0)
+    Hidden on   : 2026-12-28
+
+[3] WHO IT'S FOR
+    Tag / class : <section class="section" aria-labelledby="aud-h">
+    id          : (none on the section) — heading id: aud-h, card grid id: audGrid
+    Eyebrow     : Who it's for
+    Heading     : Built for people who sell — or want to.
+    Content     : 6 audience cards (First-time Amazon sellers, Existing Amazon
+                  sellers, Private-label entrepreneurs, Resellers, D2C brands,
+                  E-commerce agencies) — filled in by js/main.js (initAudience)
+    Line        : ~1789, just before the Pricing section
+    Hidden via  : hidden + style="display: none"
+    To unhide   : remove `hidden style="display: none"` from the <section> tag
+    Hidden on   : 2026-12-28
