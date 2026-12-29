@@ -40,22 +40,45 @@
     />
 
     <!-- =====================================================================
-     ANALYTICS — CONSENT FIRST
-     Google Consent Mode v2 defaults to "denied". The consent banner below
-     updates it.
+     ANALYTICS — GOOGLE CONSENT MODE v2
+     Granted by default, except in the EEA, UK and Switzerland, where the law
+     (and Google's EU user consent policy) needs an opt-in first. A visitor's
+     saved choice from the banner overrides both, before GTM loads.
      ===================================================================== -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
-      gtag("consent", "default", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-        wait_for_update: 500,
-      });
+      (function () {
+        function all(state) {
+          return {
+            ad_storage: state,
+            ad_user_data: state,
+            ad_personalization: state,
+            analytics_storage: state,
+          };
+        }
+        gtag("consent", "default", all("granted"));
+        var optIn = all("denied");
+        optIn.region = (
+          "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT " +
+          "RO SK SI ES SE IS LI NO GB CH GF GP MQ RE YT MF AX"
+        ).split(" ");
+        optIn.wait_for_update = 500;
+        gtag("consent", "default", optIn);
+        /* keep ad click IDs across pages when cookies are off */
+        gtag("set", "url_passthrough", true);
+        /* the .marketbaaz.com cookie is shared with marketbaaz.com, so it wins */
+        var m = document.cookie.match(/(?:^|; )mb_consent=(granted|denied)/);
+        var saved = m ? m[1] : null;
+        try {
+          saved = saved || window.localStorage.getItem("mb_consent");
+        } catch (e) {}
+        if (saved === "granted" || saved === "denied") {
+          gtag("consent", "update", all(saved));
+        }
+      })();
     </script>
 
     <!-- Google Tag Manager (loads after the consent defaults above).
@@ -90,9 +113,6 @@
   </head>
 
   <body class="no-js">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK9FXP6T" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
     <!-- Shared SVG gradients (used by charts) -->
     <svg
       width="0"
@@ -2519,7 +2539,8 @@
           >
           <p class="ft-copy">
             © <span id="yr">2026</span> Prosync Infotech Private Limited. All
-            rights reserved.
+            rights reserved.<br />
+            <a href="#" id="cookieSettings">Cookie settings</a>
           </p>
           <nav class="ft-legal" aria-label="Legal">
             <a href="https://marketbaaz.com/privacy" target="_blank" rel="noopener"
@@ -2558,14 +2579,16 @@
       aria-live="polite"
       aria-label="Cookie consent"
     >
-      <b>We use cookies to measure our ads.</b> With your permission, we use
-      analytics and advertising cookies (Google, Meta) to understand which
-      campaigns work. See our
+      <b>Your choice on cookies.</b> We use analytics and advertising cookies
+      (Google, Meta) to measure our ads, see how the page is used and show you
+      our ads again. Where the law requires permission, they stay off until you
+      accept; elsewhere they are on until you reject. Change this any time under
+      Cookie settings. See our
       <a href="https://marketbaaz.com/privacy" target="_blank" rel="noopener"
         >Privacy Policy</a
       >.
       <div class="row">
-        <button class="btn btn-outline-light" type="button" id="consentReject">
+        <button class="btn btn-light" type="button" id="consentReject">
           Reject
         </button>
         <button class="btn btn-light" type="button" id="consentAccept">

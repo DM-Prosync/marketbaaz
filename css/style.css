@@ -2834,7 +2834,15 @@ ol {
 }
 .ft-copy {
   font-size: 13px;
+  line-height: 1.9;
   text-align: center;
+}
+.ft-copy a {
+  font-size: 12px;
+  text-decoration: underline;
+}
+.ft-copy a:hover {
+  color: #fff;
 }
 .ft-legal {
   display: flex;
@@ -3995,6 +4003,31 @@ body::after{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:non
 }
 /* looping YouTube clip: behaves like a silent video, visitors cannot click, pause or unmute it */
 .demo-embed-bg { pointer-events: none; }
+/* click-to-play picture shown instead of the YouTube player until the visitor allows it */
+.demo-facade {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  border-radius: inherit;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.demo-facade .shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+.demo-facade .demo-play,
+.demo-facade .demo-note { position: relative; }
+.demo-note { font-size: 12.5px; color: #fff; text-shadow: 0 1px 4px #000; }
 .browser-bare .demo-embed { aspect-ratio: 16 / 9; }
 .demo-embed-wrap {
   position: relative;

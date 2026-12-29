@@ -162,7 +162,7 @@
       Object.keys(ATTR).forEach(function(k){ if(!u.searchParams.has(k)) u.searchParams.set(k, ATTR[k]); });
       /* The visit id and the answer to the cookie banner go along, so MarketBaaz respects the same choice. */
       u.searchParams.set('mb_visit', VISIT);
-      u.searchParams.set('mb_consent', store.lget('mb_consent') || 'unset');
+      u.searchParams.set('mb_consent', readConsent() || 'unset');
       a.href = u.toString();
     }catch(e){}
   }
@@ -174,18 +174,63 @@
     /* Meta Pixel direct (if not using GTM): if(window.fbq) fbq('trackCustom', event, data); (only after consent) */
   }
 
-  /* Consent (Google Consent Mode v2) */
+  /* Consent (Google Consent Mode v2)
+     The choice is kept in a .marketbaaz.com cookie (so marketbaaz.com can read it), with localStorage as a fallback. */
+  function readConsent(){
+    var m = document.cookie.match(/(?:^|; )mb_consent=(granted|denied)/);
+    return m ? m[1] : store.lget('mb_consent');
+  }
+  function saveConsent(v){
+    document.cookie = 'mb_consent=' + v + '; Domain=.marketbaaz.com; Path=/; Max-Age=15552000; SameSite=Lax; Secure';
+    store.lset('mb_consent', v);
+  }
+  /* Rejecting also removes the Google and Meta cookies already set */
+  function clearTrackingCookies(){
+    document.cookie.split('; ').forEach(function(c){
+      var n = c.split('=')[0];
+      if(!/^(_ga|_gcl|_gid|_fbp|_fbc)/.test(n)) return;
+      ['.marketbaaz.com', location.hostname, ''].forEach(function(d){
+        document.cookie = n + '=; Max-Age=0; Path=/' + (d ? '; Domain=' + d : '');
+      });
+    });
+    try{ window.localStorage.removeItem('_gcl_ls'); }catch(e){}
+  }
+  /* YouTube loads by itself only after Accept, or with no choice yet outside Europe.
+     The page cannot see the visitor's country, so "Europe" here means the device's time zone. */
+  function mayAutoEmbed(){
+    var c = readConsent(), tz = '';
+    if(c) return c === 'granted';
+    try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
+    return !!tz && !/^(Europe\/|Arctic\/|Atlantic\/(Azores|Canary|Madeira|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta)|Indian\/(Reunion|Mayotte)|America\/(Cayenne|Guadeloupe|Martinique|Marigot))/.test(tz);
+  }
   function grantConsent(){
     gtag('consent','update',{ ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted' });
     track('mb_consent_granted');
     /* [PLACEHOLDER] If loading Meta Pixel directly, inject it here, after consent. */
   }
+  function denyConsent(){
+    gtag('consent','update',{ ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied' });
+    clearTrackingCookies();
+    track('mb_consent_denied');
+  }
   function initConsent(){
-    var el = document.getElementById('consent'), saved = store.lget('mb_consent');
+    var el = document.getElementById('consent'), saved = readConsent();
+    if(saved){ saveConsent(saved); }
     if(saved === 'granted'){ grantConsent(); }
-    else if(saved !== 'denied'){ el.classList.add('show'); }
-    document.getElementById('consentAccept').addEventListener('click', function(){ store.lset('mb_consent','granted'); el.classList.remove('show'); grantConsent(); });
-    document.getElementById('consentReject').addEventListener('click', function(){ store.lset('mb_consent','denied'); el.classList.remove('show'); });
+    else if(saved === 'denied'){ clearTrackingCookies(); }
+    else { el.classList.add('show'); }
+    function choose(v){
+      var before = mayAutoEmbed();
+      saveConsent(v); el.classList.remove('show');
+      if(v === 'granted'){ grantConsent(); } else { denyConsent(); }
+      /* swap the video player for the click-to-play picture, or back */
+      if(before !== mayAutoEmbed()){
+        var tabs = document.querySelectorAll(DEMO_MAIN.tabs + ' .tab');
+        for(var i = 0; i < tabs.length; i++){ if(tabs[i].getAttribute('aria-selected') === 'true') renderDemo(i, false, DEMO_MAIN); }
+      }
+    }
+    document.getElementById('consentAccept').addEventListener('click', function(){ choose('granted'); });
+    document.getElementById('consentReject').addEventListener('click', function(){ choose('denied'); });
     var cs = document.getElementById('cookieSettings');
     if(cs) cs.addEventListener('click', function(e){ e.preventDefault(); el.classList.add('show'); });
   }
@@ -258,10 +303,16 @@
 
   /* Demo tabs */
   /* Video, GIF or YouTube/Vimeo player for a tab that has "media" set */
-  function mediaHTML(d){
+  function mediaHTML(d, clicked){
     var src = d.media, label = esc(d.cap || d.title);
     var yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
     var vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if((yt || vm) && !clicked && !mayAutoEmbed()){
+      /* nothing is requested from the video site until the visitor asks for it */
+      return '<div class="demo-facade">' + (d.img ? '<img class="shot" src="' + IMG(d.img, 1920) + '" alt="" decoding="async">' : '') +
+        '<button type="button" class="btn btn-light demo-play" aria-label="Play video: ' + label + '">Play video</button>' +
+        '<span class="demo-note">Playing loads it from ' + (yt ? 'YouTube' : 'Vimeo') + ', which may store data on your device.</span></div>';
+    }
     if(yt || vm){
       var url = yt
         ? 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&mute=1&loop=1&playlist=' + yt[1] + '&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1' + (/^https?:/.test(location.protocol) ? '&origin=' + encodeURIComponent(location.origin) : '')
@@ -316,6 +367,11 @@
       }).join('') + '</ul>';
     }
     panel.innerHTML = '<div class="demo-media demo-fade">' + media + '</div>' + pts;
+    var play = panel.querySelector('.demo-play');
+    if(play) play.addEventListener('click', function(){
+      panel.querySelector('.demo-facade').parentNode.innerHTML = mediaHTML(d, true);
+      keepPlaying(panel);
+    });
     keepPlaying(panel); bindImgFallback(panel);
     if(focus) $('#' + cfg.pre + d.key).focus();
   }
