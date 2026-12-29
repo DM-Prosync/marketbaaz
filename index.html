@@ -42,7 +42,7 @@
     <!-- =====================================================================
      ANALYTICS — CONSENT FIRST
      Google Consent Mode v2 defaults to "denied". The consent banner below
-     updates it. Paste real IDs where marked; nothing fires until you do.
+     updates it.
      ===================================================================== -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -58,15 +58,14 @@
       });
     </script>
 
-    <!-- [PLACEHOLDER] Google Tag Manager — replace GTM-XXXXXXX and uncomment.
+    <!-- Google Tag Manager (loads after the consent defaults above).
      Configure GA4, Google Ads conversion and Meta Pixel tags INSIDE GTM,
-     triggered by the dataLayer events listed in the TRACKING section of the script.
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
--->
+     triggered by the dataLayer events listed in the TRACKING section of js/main.js. -->
+    <script>
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      gtag("js", new Date());
+    </script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KK9FXP6T"></script>
 
     <!-- [PLACEHOLDER] Direct GA4 (only if NOT using GTM) — replace G-XXXXXXXXXX.
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -91,9 +90,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </head>
 
   <body class="no-js">
-    <!-- [PLACEHOLDER] GTM noscript — replace GTM-XXXXXXX and uncomment.
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
--->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK9FXP6T" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Shared SVG gradients (used by charts) -->
     <svg
