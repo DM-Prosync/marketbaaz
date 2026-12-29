@@ -186,7 +186,8 @@
     else if(saved !== 'denied'){ el.classList.add('show'); }
     document.getElementById('consentAccept').addEventListener('click', function(){ store.lset('mb_consent','granted'); el.classList.remove('show'); grantConsent(); });
     document.getElementById('consentReject').addEventListener('click', function(){ store.lset('mb_consent','denied'); el.classList.remove('show'); });
-    document.getElementById('cookieSettings').addEventListener('click', function(e){ e.preventDefault(); el.classList.add('show'); });
+    var cs = document.getElementById('cookieSettings');
+    if(cs) cs.addEventListener('click', function(e){ e.preventDefault(); el.classList.add('show'); });
   }
 
   /* Delegated click tracking */
